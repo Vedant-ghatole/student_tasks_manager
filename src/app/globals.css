@@ -93,15 +93,13 @@
 }
 
 :root {
-  --background: #f4f7fe;
-  --foreground: #0f172a;
+  --background: #f8fafc;
+  --foreground: #111827;
 }
 
 .dark {
-  --background: #020617;
-  /* slate-950 */
-  --foreground: #f8fafc;
-  /* slate-50 */
+  --background: #0f172a;
+  --foreground: #f9fafb;
 }
 
 body {

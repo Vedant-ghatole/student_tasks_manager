@@ -1,162 +1,181 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
 import { useAuth } from "@/components/AuthProvider";
+import Link from "next/link";
 
 export default function TeacherView() {
     const { user } = useAuth();
 
     const quickStats = [
-        { label: "Pending Grading", value: "24", icon: "M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2", bg: "bg-orange-50 text-orange-600" },
-        { label: "Active Quizzes", value: "3", icon: "M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z", bg: "bg-indigo-50 text-indigo-600" },
-        { label: "Avg Attendance", value: "92%", icon: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z", bg: "bg-emerald-50 text-emerald-600" },
-        { label: "New Questions", value: "11", icon: "M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z", bg: "bg-blue-50 text-blue-600" }
+        { label: "PENDING GRADING", value: "24", icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />, color: "text-orange-500 border-orange-200", bg: "bg-orange-50" },
+        { label: "ACTIVE QUIZZES", value: "3", icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />, color: "text-indigo-500 border-indigo-200", bg: "bg-indigo-50" },
+        { label: "NEW QUESTIONS", value: "11", icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />, color: "text-blue-500 border-blue-200", bg: "bg-blue-50" }
     ];
 
     const gradingQueue = [
-        { student: "Alex Johnson", assignment: "React Middleware Project", submitted: "2 hours ago", status: "needs_review" },
-        { student: "Sarah Smith", assignment: "Database Schema Design", submitted: "5 hours ago", status: "needs_review" },
-        { student: "Michael Chen", assignment: "API Integration", submitted: "1 day ago", status: "late_submission" },
+        { student: "Alex Johnson", assignment: "React Middleware Project", submitted: "2 hours ago", dueColor: "bg-orange-100 text-orange-800" },
+        { student: "Sarah Smith", assignment: "Database Schema Design", submitted: "5 hours ago", dueColor: "bg-orange-100 text-orange-800" },
+        { student: "Michael Chen", assignment: "API Integration", submitted: "1 day ago", dueColor: "bg-red-100 text-red-800" },
     ];
 
     const alerts = [
-        { type: "attendance", message: "3 students have missed over 3 consecutive classes in Web Dev.", priority: "high" },
-        { type: "performance", message: "Class average for 'OS Mid-Term' dropped by 12%.", priority: "medium" },
+        { type: "performance", message: "Class average for 'OS Mid-Term' dropped by 12%.", highlight: "OS Mid-term" },
     ];
 
     return (
-        <div className="space-y-6 animate-fade-in-up">
-            {/* Header */}
-            <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
-                <div className="relative z-10">
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[10px] font-bold tracking-widest uppercase mb-3 text-slate-200">
-                        👨‍🏫 Instructor Portal
+        <div className="space-y-6 sm:space-y-8 animate-fade-in-up pb-12">
+            
+            {/* Header Banner */}
+            <div className="bg-[#131A2D] dark:bg-[#0B1120] rounded-[2rem] p-8 sm:p-12 relative overflow-hidden flex flex-col justify-center shadow-xl shadow-slate-200/50 dark:shadow-none min-h-[220px]">
+                <div className="relative z-10 w-full max-w-2xl">
+                    <div className="inline-flex items-center gap-2 bg-slate-800/80 border border-slate-700/50 backdrop-blur-md px-3.5 py-1.5 rounded-full text-[10px] font-extrabold tracking-widest text-slate-300 uppercase mb-6 shadow-sm">
+                        <span className="text-[12px]">👨‍🏫</span> INSTRUCTOR PORTAL
                     </div>
-                    <h1 className="text-2xl sm:text-3xl font-extrabold mb-2 tracking-tight">
-                        Welcome back, Professor <span className="text-primary-400">{user?.name?.split(' ')[0] || 'Teacher'}</span>
+                    <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+                        Welcome back, Professor <span className="text-indigo-400">{user?.name?.split(' ')[0] || user?.email?.split('@')[0] || 'Teacher'}</span>
                     </h1>
-                    <p className="text-slate-300 max-w-lg text-sm">Review assignments, monitor class performance, and manage your courses.</p>
+                    <p className="text-slate-400 text-sm font-medium leading-relaxed">
+                        Review assignments, monitor class performance, and manage your courses.
+                    </p>
                 </div>
-                {/* Decorative BG */}
-                <div className="absolute top-0 right-0 w-64 h-64 bg-primary-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+                {/* Background Decor */}
+                <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
             </div>
 
-            {/* Quick Stats */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {/* Essential Metrics */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                 {quickStats.map((stat, i) => (
-                    <div key={i} className="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-100 dark:border-slate-700 card-hover flex flex-col items-center justify-center text-center">
-                        <div className={`p-3 rounded-xl ${stat.bg} mb-3`}>
-                            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={stat.icon}></path></svg>
+                    <div key={i} className="bg-white dark:bg-slate-800 p-8 rounded-[2rem] border border-slate-100 dark:border-slate-700 flex flex-col items-center justify-center text-center shadow-lg shadow-slate-100/50 dark:shadow-none hover:-translate-y-1 transition-transform">
+                        <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-5 ${stat.bg} ${stat.color} border-2 dark:border-opacity-10 dark:bg-opacity-10`}>
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">{stat.icon}</svg>
                         </div>
-                        <p className="text-3xl font-extrabold text-slate-900 dark:text-white mb-1">{stat.value}</p>
-                        <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{stat.label}</p>
+                        <span className="text-[2.5rem] font-extrabold text-slate-900 dark:text-white mb-2 tracking-tight leading-none">{stat.value}</span>
+                        <span className="text-[10px] sm:text-[11px] font-bold text-slate-500 mt-1 uppercase tracking-widest">{stat.label}</span>
                     </div>
                 ))}
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-                {/* Left Col: Grading Queue */}
-                <div className="lg:col-span-2 space-y-6">
-                    <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 p-5 card-hover">
-                        <div className="flex items-center justify-between mb-4">
-                            <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                <svg className="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+                {/* Left Column */}
+                <div className="lg:col-span-2 space-y-6 sm:space-y-8">
+                    
+                    {/* Priority Grading Queue */}
+                    <div className="bg-white dark:bg-slate-800 rounded-[2rem] border border-slate-100 dark:border-slate-700 p-6 sm:p-8 shadow-sm">
+                        <div className="flex items-center justify-between mb-8">
+                            <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-3">
+                                <svg className="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
                                 Priority Grading Queue
-                            </h2>
-                            <Link href="/dashboard/assignments" className="text-xs font-bold text-primary-600 hover:text-primary-700">View All</Link>
+                            </h3>
+                            <Link href="/dashboard/assignments" className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 pr-2">View All</Link>
                         </div>
-                        <div className="overflow-x-auto">
-                            <table className="w-full text-left border-collapse">
-                                <thead>
-                                    <tr className="border-b border-slate-100 dark:border-slate-700">
-                                        <th className="pb-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Student</th>
-                                        <th className="pb-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Assignment</th>
-                                        <th className="pb-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Submitted</th>
-                                        <th className="pb-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider text-right">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
-                                    {gradingQueue.map((item, i) => (
-                                        <tr key={i} className="group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                                            <td className="py-3 pr-4 font-semibold text-sm text-slate-800 dark:text-slate-200">{item.student}</td>
-                                            <td className="py-3 px-4 text-xs text-slate-600 dark:text-slate-400">{item.assignment}</td>
-                                            <td className="py-3 px-4">
-                                                <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold ${item.status === 'late_submission' ? 'bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
-                                                    }`}>
-                                                    {item.submitted}
-                                                </span>
-                                            </td>
-                                            <td className="py-3 pl-4 text-right">
-                                                <button className="text-xs font-bold text-primary-600 hover:text-white hover:bg-primary-600 px-3 py-1.5 rounded-lg border border-primary-200 hover:border-transparent transition-colors">
-                                                    Grade
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
 
-                    {/* Class Insights */}
-                    <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 p-5 card-hover">
-                        <h2 className="text-sm font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-                            <svg className="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
-                            Exam Performance Trends
-                        </h2>
-                        {/* Placeholder CSS Graph for Teacher */}
-                        <div className="h-40 flex items-end gap-2 px-2">
-                            {[65, 72, 68, 85, 82].map((val, i) => (
-                                <div key={i} className="flex-1 flex flex-col items-center group">
-                                    <div className="opacity-0 group-hover:opacity-100 text-[10px] font-bold text-indigo-600 mb-1 transition-opacity">{val}%</div>
-                                    <div className="w-full max-w-[40px] bg-slate-100 dark:bg-slate-700 rounded-t-lg flex flex-col justify-end overflow-hidden h-full relative">
-                                        <div className="w-full bg-indigo-500 group-hover:bg-indigo-400 transition-colors" style={{ height: `${val}%` }}></div>
+                        {/* Table Header */}
+                        <div className="hidden sm:grid grid-cols-12 gap-4 pb-4 border-b border-slate-50 dark:border-slate-700/50 text-[10px] font-extrabold text-slate-400 uppercase tracking-widest px-2">
+                            <div className="col-span-3">Student</div>
+                            <div className="col-span-4">Assignment</div>
+                            <div className="col-span-3 text-center">Submitted</div>
+                            <div className="col-span-2 text-right">Action</div>
+                        </div>
+
+                        {/* List */}
+                        <div className="space-y-3 sm:space-y-0 sm:divide-y divide-slate-50 dark:divide-slate-700/50 pt-3">
+                            {gradingQueue.map((item, i) => (
+                                <div key={i} className="flex flex-col sm:grid sm:grid-cols-12 gap-3 sm:gap-4 items-start sm:items-center py-4 px-2 hover:bg-slate-50 dark:hover:bg-slate-700/20 rounded-xl transition-colors">
+                                    <div className="sm:col-span-3 text-[13px] font-bold text-slate-800 dark:text-slate-200">{item.student}</div>
+                                    <div className="sm:col-span-4 text-[13px] font-medium text-slate-500 truncate">{item.assignment}</div>
+                                    <div className="sm:col-span-3 flex sm:justify-center">
+                                        <span className={`text-[10px] font-bold px-2.5 py-1 rounded-md whitespace-nowrap ${item.dueColor} dark:opacity-90`}>
+                                            {item.submitted}
+                                        </span>
                                     </div>
-                                    <span className="text-[10px] text-slate-400 mt-2 font-medium">Quiz {i + 1}</span>
+                                    <div className="sm:col-span-2 flex justify-end w-full sm:w-auto mt-2 sm:mt-0">
+                                        <button className="px-5 py-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/30 rounded-full hover:bg-indigo-50 dark:hover:bg-indigo-500/10 transition-colors w-full sm:w-auto flex items-center justify-center">
+                                            Grade
+                                        </button>
+                                    </div>
                                 </div>
                             ))}
                         </div>
                     </div>
+
+                    {/* Class Performance Trends */}
+                    <div className="bg-white dark:bg-slate-800 rounded-[2rem] border border-slate-100 dark:border-slate-700 p-6 sm:p-8 shadow-sm">
+                        <div className="flex items-center justify-between mb-8">
+                            <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-3">
+                                <svg className="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zM9 9a2 2 0 012-2h2a2 2 0 012 2v10M3 19a2 2 0 002 2h14a2 2 0 002-2M21 5H3"></path></svg>
+                                Exam Performance Trends
+                            </h3>
+                            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest bg-slate-50 dark:bg-slate-700/50 px-2.5 py-1 rounded-md">Last 5 Quizzes</span>
+                        </div>
+                        <div className="flex items-end justify-between gap-2 h-40 px-2 mt-4">
+                            {[
+                                { quiz: 'Quiz 1', val: 65, max: 100 },
+                                { quiz: 'Quiz 2', val: 72, max: 100 },
+                                { quiz: 'Quiz 3', val: 68, max: 100 },
+                                { quiz: 'Quiz 4', val: 85, max: 100 },
+                                { quiz: 'Quiz 5', val: 82, max: 100 },
+                            ].map((stat, i) => (
+                                <div key={i} className="flex flex-col items-center flex-1 h-full relative group">
+                                    <div className="opacity-0 group-hover:opacity-100 absolute -top-8 text-xs font-semibold text-indigo-600 dark:text-indigo-400 transition-opacity bg-indigo-50 dark:bg-indigo-900/30 px-2 py-0.5 rounded">
+                                        {stat.val}%
+                                    </div>
+                                    <div className="w-full max-w-[36px] bg-slate-50 dark:bg-slate-700/30 rounded-t-lg relative flex flex-col justify-end" style={{ height: '100%' }}>
+                                        <div
+                                            className="w-full bg-slate-200 dark:bg-slate-600 rounded-t-lg transition-all group-hover:bg-indigo-500 dark:group-hover:bg-indigo-500 cursor-pointer"
+                                            style={{ height: `${(stat.val / stat.max) * 100}%` }}
+                                        ></div>
+                                    </div>
+                                    <p className="text-[11px] font-bold text-slate-400 mt-4 uppercase whitespace-nowrap hidden sm:block">{stat.quiz}</p>
+                                    <p className="text-[11px] font-bold text-slate-400 mt-4 uppercase sm:hidden">Q{i + 1}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
                 </div>
 
-                {/* Right Col: Alerts & Actions */}
-                <div className="space-y-6">
+                {/* Right Column */}
+                <div className="space-y-6 sm:space-y-8">
+                    
                     {/* Action Needed Alerts */}
-                    <div className="bg-white dark:bg-slate-800 rounded-2xl border border-rose-100 dark:border-rose-900/50 p-5 card-hover relative overflow-hidden">
-                        <div className="absolute top-0 left-0 w-1 h-full bg-rose-500"></div>
-                        <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-                            <svg className="w-5 h-5 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                    <div className="bg-[#FFF8F8] dark:bg-red-900/10 rounded-[2rem] border border-t-4 border-slate-100 border-t-red-500 dark:border-red-900/30 dark:border-t-red-500 p-6 sm:p-8 shadow-sm">
+                        <h3 className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-3 mb-6">
+                            <svg className="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                             Action Needed Alerts
                         </h3>
-                        <div className="space-y-3">
-                            {alerts.map((alert, i) => (
-                                <div key={i} className="bg-rose-50 dark:bg-rose-900/20 text-rose-800 dark:text-rose-300 p-3 rounded-xl text-xs font-medium flex gap-3 items-start">
-                                    <span className="text-base mt-0.5">{alert.type === 'attendance' ? '👥' : '📉'}</span>
-                                    <p leading-relaxed>{alert.message}</p>
-                                </div>
+                        {alerts.length > 0 ? (
+                            <div className="bg-[#FFEAEA] dark:bg-red-900/20 px-5 py-4 rounded-xl flex items-start gap-4">
+                                <span className="text-[16px] leading-none mt-0.5">📉</span>
+                                <p className="text-[12px] font-medium text-red-800 dark:text-red-300 leading-relaxed">
+                                    Class average for <span className="font-extrabold">'{alerts[0].highlight}'</span> dropped by 12%.
+                                </p>
+                            </div>
+                        ) : (
+                            <p className="text-xs text-slate-500 text-center py-4 font-medium">No alerts currently.</p>
+                        )}
+                    </div>
+
+                    {/* Teacher Tools */}
+                    <div className="bg-white dark:bg-slate-800 rounded-[2rem] border border-slate-100 dark:border-slate-700 p-6 sm:p-8 shadow-sm text-sm">
+                        <h3 className="font-extrabold text-slate-900 dark:text-white mb-6">Teacher Tools</h3>
+                        <div className="space-y-3.5">
+                            {[
+                                { name: "Create Assignment", href: "/dashboard/assignments/new", icon: "📝" },
+                                { name: "Post Announcement", href: "/dashboard/announcements/new", icon: "📢" },
+                                { name: "Generate Report", href: "/dashboard/reports", icon: "📊" },
+                            ].map((tool, i) => (
+                                <Link key={i} href={tool.href}
+                                    className="flex items-center gap-4 py-4 px-5 bg-slate-50 dark:bg-slate-800/80 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors w-full border border-transparent hover:border-slate-200 dark:hover:border-slate-600">
+                                    <div className="w-6 h-6 flex items-center justify-center text-lg">
+                                        {tool.icon}
+                                    </div>
+                                    <span className="text-[13.5px] font-bold text-slate-800 dark:text-slate-200">{tool.name}</span>
+                                </Link>
                             ))}
                         </div>
                     </div>
 
-                    {/* Quick Tools */}
-                    <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 p-5 card-hover">
-                        <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-3">Teacher Tools</h3>
-                        <div className="space-y-2">
-                            <button className="w-full text-left px-4 py-3 bg-slate-50 dark:bg-slate-900 hover:bg-primary-50 dark:hover:bg-primary-900/20 text-slate-700 dark:text-slate-300 hover:text-primary-700 dark:hover:text-primary-400 rounded-xl text-sm font-bold transition-colors flex items-center gap-3">
-                                <span className="p-1.5 bg-white dark:bg-slate-800 rounded-lg shadow-sm">📝</span> Create Assignment
-                            </button>
-                            <button className="w-full text-left px-4 py-3 bg-slate-50 dark:bg-slate-900 hover:bg-primary-50 dark:hover:bg-primary-900/20 text-slate-700 dark:text-slate-300 hover:text-primary-700 dark:hover:text-primary-400 rounded-xl text-sm font-bold transition-colors flex items-center gap-3">
-                                <span className="p-1.5 bg-white dark:bg-slate-800 rounded-lg shadow-sm">📢</span> Post Announcement
-                            </button>
-                            <button className="w-full text-left px-4 py-3 bg-slate-50 dark:bg-slate-900 hover:bg-primary-50 dark:hover:bg-primary-900/20 text-slate-700 dark:text-slate-300 hover:text-primary-700 dark:hover:text-primary-400 rounded-xl text-sm font-bold transition-colors flex items-center gap-3">
-                                <span className="p-1.5 bg-white dark:bg-slate-800 rounded-lg shadow-sm">📊</span> Generate Report
-                            </button>
-                        </div>
-                    </div>
                 </div>
-
             </div>
         </div>
     );

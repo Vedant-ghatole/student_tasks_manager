@@ -4,6 +4,7 @@ import { AuthProvider } from "@/components/AuthProvider";
 import { GamificationProvider } from "@/components/GamificationProvider";
 import { NotesProvider } from "@/components/NotesProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { ThemeToggle } from "@/components/ThemeToggle"; // Import global toggle
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,6 +31,7 @@ export default function RootLayout({ children }) {
           <AuthProvider>
             <GamificationProvider>
               <NotesProvider>
+                <ThemeToggle />
                 {children}
               </NotesProvider>
             </GamificationProvider>
