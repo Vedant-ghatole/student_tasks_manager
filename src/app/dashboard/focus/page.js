@@ -73,8 +73,8 @@ export default function FocusTimerPage() {
     return (
         <div className="animate-fade-in-up space-y-8">
             <div className="text-center">
-                <h1 className="text-3xl font-extrabold text-slate-900 mb-2">Focus Timer</h1>
-                <p className="text-slate-500 font-medium">Stay productive with timed focus sessions</p>
+                <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">Focus Timer</h1>
+                <p className="text-slate-500 dark:text-slate-400 font-medium">Stay productive with timed focus sessions</p>
             </div>
 
             {/* Preset Selector */}
@@ -122,7 +122,7 @@ export default function FocusTimerPage() {
                         <p className={`text-xs font-bold uppercase tracking-widest mb-3 ${isWork ? 'text-primary-500' : 'text-emerald-500'}`}>
                             {isWork ? "Focus Time" : "Break Time"}
                         </p>
-                        <p className="text-6xl sm:text-7xl font-extrabold text-slate-900 tabular-nums tracking-tight">
+                        <p className="text-6xl sm:text-7xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">
                             {String(minutes).padStart(2, '0')}
                             <span className={`${isRunning ? 'animate-pulse-soft' : ''}`}>:</span>
                             {String(seconds).padStart(2, '0')}

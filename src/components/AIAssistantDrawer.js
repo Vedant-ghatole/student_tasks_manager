@@ -10,59 +10,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import Mermaid from '@/components/Mermaid';
 
-// Smart AI responses based on keywords, structured format: Simple, Detailed, Diagram, Notes, Exam Tips, Questions
-function generateAIResponse(message, role) {
-    const msg = message.toLowerCase();
-
-    if (msg.includes("array")) {
-        return {
-            content: "Here is a complete breakdown of Arrays.",
-            structured: {
-                simple: "An array is like a row of lockers side-by-side, numbered from 0 onwards, where you can store things of the same type.",
-                detailed: "An **array** is a collection of elements stored at contiguous memory locations. Because memory addresses are sequential, it allows for O(1) time complexity when accessing elements via an index. Inserting or deleting elements in the middle of an array generally takes O(n) time because all subsequent elements must be shifted.",
-                diagram: `\`\`\`mermaid
-flowchart LR
-    subgraph Memory
-        direction LR
-        A[0: 10] --> B[1: 20]
-        B --> C[2: 30]
-        C --> D[3: 40]
-    end
-\`\`\``,
-                notes: "- Fixed size (in most languages)\n- O(1) access by index\n- O(n) insertion/deletion\n- Stored contiguously in memory",
-                examTips: "🚨 Watch out for 'Index Out of Bounds' errors in array loops. Remember array indices generally start at 0!",
-                questions: "1. What is the time complexity of finding a specific value in an unsorted array?\n2. Why is inserting at index 0 considered an expensive operation in arrays?"
-            }
-        };
-    }
-
-    if (msg.includes("study") || msg.includes("tips")) {
-        return {
-            content: "Here are some highly effective study tips.",
-            structured: {
-                simple: "Study smart, not just hard! Take breaks, test yourself, and sleep well.",
-                detailed: "Cognitive science shows that active recall and spaced repetition are the most effective study techniques. Re-reading and highlighting are low-utility. Instead, simulate test conditions and space out your revision over increasing intervals.",
-                diagram: null,
-                notes: "- Pomodoro Technique: 25m work / 5m break\n- Active Recall: Self-testing\n- Spaced Repetition: Reviewing at increasing intervals\n- Feynman Technique: Teach it to someone else",
-                examTips: "Do not cram the night before. Sleep is when memory consolidation happens.",
-                questions: "1. How will you implement active recall for your next exam?\n2. What is the optimal pomodoro interval for your focus level?"
-            }
-        };
-    }
-
-    // Default structured response
-    return {
-        content: "I'm your **TasksPro Smart Learning Companion!** 🤖 I can help break down complex topics.",
-        structured: {
-            simple: "Just ask me to explain a concept, and I will break it down simply, provide details, diagrams, quick notes, and exam tips!",
-            detailed: "Our new learning protocol ensures you understand from first principles. Try asking about 'Arrays', 'Binary Trees', or general 'Study Tips'.",
-            diagram: null,
-            notes: "Available features:\n- Simple explanations\n- In-depth details\n- Markdown diagrams\n- Quick revision notes\n- Curated Exam tips\n- Practice questions",
-            examTips: "Always identify the core concept of a question before trying to answer it.",
-            questions: "Are you ready to test your knowledge?"
-        }
-    };
-}
+// Smart AI responses are powered by xAI Grok Backend
 
 export default function AIAssistantDrawer() {
     const [isOpen, setIsOpen] = useState(false);
@@ -122,29 +70,53 @@ export default function AIAssistantDrawer() {
     const sendMessage = async (e) => {
         e.preventDefault();
         if (!input.trim() || isTyping) return;
+        if (input.length < 3) return;
 
         const userMsg = { role: "user", content: input, timestamp: new Date().toISOString() };
-        setMessages(prev => [...prev, userMsg]);
+        const updatedMessages = [...messages, userMsg];
+        setMessages(updatedMessages);
         setInput("");
         setIsTyping(true);
 
-        // Simulate AI delay
-        await new Promise(resolve => setTimeout(resolve, 800 + Math.random() * 1200));
+        try {
+            const res = await fetch('/api/ai', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    question: input,
+                    userRole: user?.role || 'student'
+                })
+            });
 
-        const aiResponse = generateAIResponse(input, user?.role);
-        const aiMsg = {
-            role: "assistant",
-            content: aiResponse.content,
-            structured: aiResponse.structured,
-            timestamp: new Date().toISOString()
-        };
+            const aiResponse = await res.json();
 
-        setMessages(prev => [...prev, aiMsg]);
-        setIsTyping(false);
-        inputRef.current?.focus();
+            if (!res.ok) {
+                console.error("Backend error:", aiResponse);
+                throw new Error(aiResponse.error || 'API Request Failed');
+            }
+            
+            const aiMsg = {
+                role: "assistant",
+                content: aiResponse.content,
+                structured: aiResponse.structured,
+                timestamp: new Date().toISOString()
+            };
 
-        if (aiResponse.structured) {
-            handlePanelOpen('detailed', aiResponse.structured);
+            setMessages(prev => [...prev, aiMsg]);
+
+            if (aiResponse.structured) {
+                handlePanelOpen('detailed', aiResponse.structured);
+            }
+        } catch (error) {
+            console.error("Chat Error Handled:", error);
+            setMessages(prev => [...prev, {
+                role: "assistant",
+                content: `Error: ${error.message || "I'm sorry, I'm having trouble connecting right now."}`,
+                timestamp: new Date().toISOString()
+            }]);
+        } finally {
+            setIsTyping(false);
+            inputRef.current?.focus();
         }
     };
 

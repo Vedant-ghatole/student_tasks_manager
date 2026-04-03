@@ -2,31 +2,32 @@
 
 import { createContext, useContext, useState, useEffect } from "react";
 import { useAuth } from "@/components/AuthProvider";
+import { Leaf, Book, Star, GraduationCap, Trophy, Crown, Rocket, FileText, Medal, Flame, Zap, Gem, Brain, Target, BookOpen, ClipboardCheck, Award } from "lucide-react";
 
 const GamificationContext = createContext({});
 export const useGamification = () => useContext(GamificationContext);
 
 const LEVELS = [
-    { name: "Beginner", minXP: 0, color: "from-slate-400 to-slate-500", emoji: "🌱" },
-    { name: "Learner", minXP: 100, color: "from-blue-400 to-blue-500", emoji: "📘" },
-    { name: "Achiever", minXP: 300, color: "from-emerald-400 to-emerald-500", emoji: "⭐" },
-    { name: "Scholar", minXP: 600, color: "from-purple-400 to-purple-500", emoji: "🎓" },
-    { name: "Master", minXP: 1000, color: "from-amber-400 to-amber-500", emoji: "🏆" },
-    { name: "Legend", minXP: 2000, color: "from-rose-400 to-rose-500", emoji: "👑" },
+    { name: "Beginner", minXP: 0, color: "from-slate-400 to-slate-500", icon: <Leaf className="w-5 h-5" /> },
+    { name: "Learner", minXP: 100, color: "from-blue-400 to-blue-500", icon: <Book className="w-5 h-5" /> },
+    { name: "Achiever", minXP: 300, color: "from-emerald-400 to-emerald-500", icon: <Star className="w-5 h-5" /> },
+    { name: "Scholar", minXP: 600, color: "from-teal-400 to-teal-500", icon: <GraduationCap className="w-5 h-5" /> },
+    { name: "Master", minXP: 1000, color: "from-amber-400 to-amber-500", icon: <Trophy className="w-5 h-5" /> },
+    { name: "Legend", minXP: 2000, color: "from-rose-400 to-rose-500", icon: <Crown className="w-5 h-5" /> },
 ];
 
 const BADGE_DEFS = [
-    { id: "first_login", name: "First Steps", desc: "Logged into TasksPro", icon: "🚀", auto: true },
-    { id: "first_quiz", name: "Quiz Taker", desc: "Completed your first quiz", icon: "📝" },
-    { id: "quiz_ace", name: "Quiz Ace", desc: "Scored 100% on a quiz", icon: "💯" },
-    { id: "streak_3", name: "On Fire", desc: "3-day study streak", icon: "🔥" },
-    { id: "streak_7", name: "Unstoppable", desc: "7-day study streak", icon: "⚡" },
-    { id: "streak_30", name: "Legendary Streak", desc: "30-day study streak", icon: "💎" },
-    { id: "focus_60", name: "Deep Focus", desc: "60 minutes of focused study", icon: "🧠" },
-    { id: "focus_300", name: "Focus Master", desc: "300 minutes total focus", icon: "🎯" },
-    { id: "note_taker", name: "Note Expert", desc: "Created 20 notes", icon: "📒" },
-    { id: "assignment_5", name: "Diligent", desc: "Submitted 5 assignments", icon: "📋" },
-    { id: "semester_champ", name: "Semester Champion", desc: "Highest XP this semester", icon: "🏅" },
+    { id: "first_login", name: "First Steps", desc: "Logged into TasksPro", icon: <Rocket className="w-5 h-5" />, auto: true },
+    { id: "first_quiz", name: "Quiz Taker", desc: "Completed your first quiz", icon: <FileText className="w-5 h-5" /> },
+    { id: "quiz_ace", name: "Quiz Ace", desc: "Scored 100% on a quiz", icon: <Medal className="w-5 h-5" /> },
+    { id: "streak_3", name: "On Fire", desc: "3-day study streak", icon: <Flame className="w-5 h-5" /> },
+    { id: "streak_7", name: "Unstoppable", desc: "7-day study streak", icon: <Zap className="w-5 h-5" /> },
+    { id: "streak_30", name: "Legendary Streak", desc: "30-day study streak", icon: <Gem className="w-5 h-5" /> },
+    { id: "focus_60", name: "Deep Focus", desc: "60 minutes of focused study", icon: <Brain className="w-5 h-5" /> },
+    { id: "focus_300", name: "Focus Master", desc: "300 minutes total focus", icon: <Target className="w-5 h-5" /> },
+    { id: "note_taker", name: "Note Expert", desc: "Created 20 notes", icon: <BookOpen className="w-5 h-5" /> },
+    { id: "assignment_5", name: "Diligent", desc: "Submitted 5 assignments", icon: <ClipboardCheck className="w-5 h-5" /> },
+    { id: "semester_champ", name: "Semester Champion", desc: "Highest XP this semester", icon: <Award className="w-5 h-5" /> },
 ];
 
 const XP_REWARDS = {

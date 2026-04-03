@@ -2,13 +2,14 @@
 
 import { useAuth } from "@/components/AuthProvider";
 import Link from "next/link";
+import { Settings, User, BookOpen, Shield, CreditCard } from "lucide-react";
 
 export default function AdminView() {
     const { user } = useAuth();
 
     const metrics = [
         { label: "Total Students", value: "2,450", trend: "+12%", bg: "bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400" },
-        { label: "Active Faculty", value: "184", trend: "+2%", bg: "bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400" },
+        { label: "Active Faculty", value: "184", trend: "+2%", bg: "bg-teal-50 dark:bg-teal-900/20 text-teal-600 dark:text-teal-400" },
         { label: "Platform Uptime", value: "99.9%", trend: "Stable", bg: "bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400" },
         { label: "Support Tickets", value: "14", trend: "-5%", bg: "bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400" }
     ];
@@ -19,7 +20,7 @@ export default function AdminView() {
             <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-black rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
                 <div className="relative z-10">
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[10px] font-bold tracking-widest uppercase mb-3 text-slate-300">
-                        ⚙️ System Administration
+                        <Settings className="w-3.5 h-3.5" /> System Administration
                     </div>
                     <h1 className="text-2xl sm:text-3xl font-extrabold mb-2 tracking-tight">
                         Institution Overview
@@ -77,19 +78,19 @@ export default function AdminView() {
                     <h2 className="text-sm font-bold text-slate-900 dark:text-white mb-4">Admin Quick Links</h2>
                     <div className="grid grid-cols-2 gap-3">
                         <button className="bg-slate-50 dark:bg-slate-900 p-4 rounded-xl text-left hover:ring-2 ring-primary-500/50 transition-all border border-slate-200 dark:border-slate-700">
-                            <span className="block text-xl mb-2">👤</span>
+                            <User className="w-6 h-6 mb-2 text-slate-700 dark:text-slate-300" />
                             <span className="block text-xs font-bold text-slate-800 dark:text-slate-200">Manage Users</span>
                         </button>
                         <button className="bg-slate-50 dark:bg-slate-900 p-4 rounded-xl text-left hover:ring-2 ring-primary-500/50 transition-all border border-slate-200 dark:border-slate-700">
-                            <span className="block text-xl mb-2">📚</span>
+                            <BookOpen className="w-6 h-6 mb-2 text-slate-700 dark:text-slate-300" />
                             <span className="block text-xs font-bold text-slate-800 dark:text-slate-200">Course Catalog</span>
                         </button>
                         <button className="bg-slate-50 dark:bg-slate-900 p-4 rounded-xl text-left hover:ring-2 ring-primary-500/50 transition-all border border-slate-200 dark:border-slate-700">
-                            <span className="block text-xl mb-2">🛡️</span>
+                            <Shield className="w-6 h-6 mb-2 text-slate-700 dark:text-slate-300" />
                             <span className="block text-xs font-bold text-slate-800 dark:text-slate-200">Security Policies</span>
                         </button>
                         <button className="bg-slate-50 dark:bg-slate-900 p-4 rounded-xl text-left hover:ring-2 ring-primary-500/50 transition-all border border-slate-200 dark:border-slate-700">
-                            <span className="block text-xl mb-2">💳</span>
+                            <CreditCard className="w-6 h-6 mb-2 text-slate-700 dark:text-slate-300" />
                             <span className="block text-xs font-bold text-slate-800 dark:text-slate-200">Billing & Quotas</span>
                         </button>
                     </div>

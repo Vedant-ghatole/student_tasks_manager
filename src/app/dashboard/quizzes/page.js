@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { useGamification } from "@/components/GamificationProvider";
+import { PartyPopper, ThumbsUp, BookOpen, Clock, Lightbulb } from "lucide-react";
 
 const SAMPLE_QUIZZES = [
     {
@@ -181,8 +182,8 @@ export default function QuizzesPage() {
         return (
             <div className="animate-fade-in-up max-w-3xl mx-auto space-y-6">
                 <div className="bg-white rounded-2xl border border-slate-100 p-8 text-center">
-                    <div className={`mx-auto w-20 h-20 rounded-full flex items-center justify-center mb-4 text-3xl ${latest.score >= 80 ? 'bg-emerald-50' : latest.score >= 50 ? 'bg-amber-50' : 'bg-red-50'}`}>
-                        {latest.score >= 80 ? '🎉' : latest.score >= 50 ? '👍' : '📚'}
+                    <div className={`mx-auto w-20 h-20 rounded-full flex items-center justify-center mb-4 text-3xl ${latest.score >= 80 ? 'bg-emerald-50 text-emerald-500' : latest.score >= 50 ? 'bg-amber-50 text-amber-500' : 'bg-red-50 text-red-500'}`}>
+                        {latest.score >= 80 ? <PartyPopper size={36} /> : latest.score >= 50 ? <ThumbsUp size={36} /> : <BookOpen size={36} />}
                     </div>
                     <h2 className="text-2xl font-extrabold text-slate-900">
                         {latest.score >= 80 ? 'Excellent!' : latest.score >= 50 ? 'Good Job!' : 'Keep Practicing!'}
@@ -216,7 +217,7 @@ export default function QuizzesPage() {
                                                 </div>
                                             ))}
                                         </div>
-                                        {q.explanation && <p className="text-xs text-slate-500 bg-slate-50 p-2 rounded-lg">💡 {q.explanation}</p>}
+                                        {q.explanation && <p className="text-xs text-slate-500 bg-slate-50 p-2 rounded-lg flex items-start gap-1.5"><Lightbulb size={14} className="text-amber-500 shrink-0 mt-0.5" /> <span>{q.explanation}</span></p>}
                                     </div>
                                 </div>
                             </div>
@@ -394,7 +395,7 @@ export default function QuizzesPage() {
                                     <span className="text-[10px] text-slate-400">• {quiz.questions.length} Q</span>
                                 </div>
                                 <h3 className="font-bold text-slate-900 group-hover:text-primary-600 transition-colors mb-1">{quiz.title}</h3>
-                                <p className="text-xs text-slate-500 mb-4">⏱ {formatTime(quiz.timeLimit)} • By {quiz.createdByEmail?.split('@')[0]}</p>
+                                <p className="text-xs text-slate-500 mb-4 flex items-center gap-1"><Clock size={12} className="inline" /> {formatTime(quiz.timeLimit)} • By {quiz.createdByEmail?.split('@')[0]}</p>
                                 <div className="flex items-center justify-between">
                                     {best && <span className="text-xs font-bold text-emerald-600">Best: {best.score}%</span>}
                                     <button onClick={() => startQuiz(quiz)} className="btn-primary text-xs py-2 px-4 ml-auto">

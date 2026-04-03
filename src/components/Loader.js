@@ -82,7 +82,7 @@ export default function Loader({ message, onFinish }) {
                 
                 {/* Logo Area */}
                 <div className="flex flex-col items-center gap-4 animate-fade-in-up">
-                    <div className="h-14 w-14 bg-gradient-to-br from-primary-600 to-indigo-700 rounded-2xl flex items-center justify-center shadow-lg shadow-primary-500/20 relative overflow-hidden group">
+                    <div className="h-14 w-14 bg-gradient-to-br from-primary-600 to-blue-700 rounded-2xl flex items-center justify-center shadow-lg shadow-primary-500/20 relative overflow-hidden group">
                         <div className="absolute inset-0 bg-white/20 w-1/2 -translate-x-full group-hover:translate-x-[250%] transition-transform duration-1000 skew-x-12"></div>
                         <svg className="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
@@ -97,7 +97,7 @@ export default function Loader({ message, onFinish }) {
                     <div className="h-1.5 w-full bg-slate-200/60 dark:bg-slate-800/60 rounded-full overflow-hidden relative shadow-inner">
                         {/* Shimmer/Fill */}
                         <div 
-                            className="absolute top-0 left-0 h-full bg-gradient-to-r from-primary-600 to-indigo-500 dark:from-primary-500 dark:to-indigo-400 transition-all duration-75 ease-out rounded-full shadow-[0_0_10px_rgba(99,102,241,0.5)]"
+                            className="absolute top-0 left-0 h-full bg-gradient-to-r from-primary-600 to-blue-500 dark:from-primary-500 dark:to-blue-400 transition-all duration-75 ease-out rounded-full shadow-[0_0_10px_rgba(59,130,246,0.5)]"
                             style={{ width: `${progress}%` }}
                         >
                             <div className="absolute inset-0 bg-white/30 dark:bg-white/20 w-1/2 blur-[2px] -skew-x-12 animate-shimmer"></div>

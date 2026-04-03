@@ -30,7 +30,7 @@ export default function DashboardLayout({ children }) {
     }
 
 
-    const navigation = [
+    let navigation = [
         { name: 'Overview', href: '/dashboard', icon: 'M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z' },
         { name: 'Assignments', href: '/dashboard/assignments', icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01' },
         { name: 'Quizzes', href: '/dashboard/quizzes', icon: 'M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z' },
@@ -40,6 +40,10 @@ export default function DashboardLayout({ children }) {
         { name: 'Study Materials', href: '/dashboard/materials', icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253' },
         { name: 'Issues & Help', href: '/dashboard/issues', icon: 'M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636' },
     ];
+
+    if (user?.role === 'teacher' || user?.role === 'professor') {
+        navigation = navigation.filter(item => !['To-Do Lists', 'Focus Timer', 'Notes'].includes(item.name));
+    }
 
     return (
         <div className="flex h-screen bg-slate-50 dark:bg-slate-900 overflow-hidden font-sans relative transition-colors duration-300">
@@ -111,21 +115,21 @@ export default function DashboardLayout({ children }) {
                 </nav>
 
                 {/* User Profile Card */}
-                <div className="p-3 m-3 bg-gradient-to-br from-slate-50 to-primary-50/30 rounded-2xl border border-slate-100">
-                    <div className="flex items-center gap-3 mb-3">
-                        <div className="h-10 w-10 rounded-full bg-gradient-to-r from-primary-400 to-secondary-400 flex items-center justify-center text-white font-bold shadow-sm ring-2 ring-white">
+                <div className="p-4 m-4 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700/50 shadow-sm transition-colors duration-300 shrink-0">
+                    <div className="flex items-center gap-3 mb-4">
+                        <div className="h-12 w-12 rounded-full bg-gradient-to-r from-primary-500 to-secondary-500 flex items-center justify-center text-white font-bold text-lg shadow-md ring-2 ring-white dark:ring-slate-700">
                             {user.email?.charAt(0).toUpperCase()}
                         </div>
                         <div className="flex-1 min-w-0">
-                            <p className="text-sm font-bold text-slate-900 truncate">{user.email?.split('@')[0]}</p>
-                            <p className="text-[10px] text-slate-500 truncate capitalize font-semibold">{user.role || 'Student'}</p>
+                            <p className="text-base font-extrabold text-slate-900 dark:text-white truncate">{user.email?.split('@')[0]}</p>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 truncate capitalize font-semibold tracking-wide">{user.role || 'Student'}</p>
                         </div>
                     </div>
                     <button
                         onClick={handleSignOut}
-                        className="w-full flex items-center justify-center gap-2 py-2 px-3 text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 rounded-xl transition-all duration-200 active:scale-95"
+                        className="w-full flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-bold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 hover:bg-red-100 dark:hover:bg-red-500/20 rounded-xl transition-all duration-200 active:scale-95 border border-transparent hover:border-red-200 dark:hover:border-red-500/30"
                     >
-                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
                         Sign Out
                     </button>
                 </div>

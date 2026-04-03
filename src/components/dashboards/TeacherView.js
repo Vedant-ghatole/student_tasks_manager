@@ -2,13 +2,14 @@
 
 import { useAuth } from "@/components/AuthProvider";
 import Link from "next/link";
+import { GraduationCap, TrendingDown, ClipboardEdit, Megaphone, BarChart } from "lucide-react";
 
 export default function TeacherView() {
     const { user } = useAuth();
 
     const quickStats = [
         { label: "PENDING GRADING", value: "24", icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />, color: "text-orange-500 border-orange-200", bg: "bg-orange-50" },
-        { label: "ACTIVE QUIZZES", value: "3", icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />, color: "text-indigo-500 border-indigo-200", bg: "bg-indigo-50" },
+        { label: "ACTIVE QUIZZES", value: "3", icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />, color: "text-blue-500 border-blue-200", bg: "bg-blue-50" },
         { label: "NEW QUESTIONS", value: "11", icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />, color: "text-blue-500 border-blue-200", bg: "bg-blue-50" }
     ];
 
@@ -29,17 +30,17 @@ export default function TeacherView() {
             <div className="bg-[#131A2D] dark:bg-[#0B1120] rounded-[2rem] p-8 sm:p-12 relative overflow-hidden flex flex-col justify-center shadow-xl shadow-slate-200/50 dark:shadow-none min-h-[220px]">
                 <div className="relative z-10 w-full max-w-2xl">
                     <div className="inline-flex items-center gap-2 bg-slate-800/80 border border-slate-700/50 backdrop-blur-md px-3.5 py-1.5 rounded-full text-[10px] font-extrabold tracking-widest text-slate-300 uppercase mb-6 shadow-sm">
-                        <span className="text-[12px]">👨‍🏫</span> INSTRUCTOR PORTAL
+                        <GraduationCap className="w-4 h-4 text-blue-400" /> INSTRUCTOR PORTAL
                     </div>
                     <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
-                        Welcome back, Professor <span className="text-indigo-400">{user?.name?.split(' ')[0] || user?.email?.split('@')[0] || 'Teacher'}</span>
+                        Welcome back, Professor <span className="text-blue-400">{user?.name?.split(' ')[0] || user?.email?.split('@')[0] || 'Teacher'}</span>
                     </h1>
                     <p className="text-slate-400 text-sm font-medium leading-relaxed">
                         Review assignments, monitor class performance, and manage your courses.
                     </p>
                 </div>
                 {/* Background Decor */}
-                <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+                <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
             </div>
 
             {/* Essential Metrics */}
@@ -66,7 +67,7 @@ export default function TeacherView() {
                                 <svg className="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
                                 Priority Grading Queue
                             </h3>
-                            <Link href="/dashboard/assignments" className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 pr-2">View All</Link>
+                            <Link href="/dashboard/assignments" className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 pr-2">View All</Link>
                         </div>
 
                         {/* Table Header */}
@@ -89,7 +90,7 @@ export default function TeacherView() {
                                         </span>
                                     </div>
                                     <div className="sm:col-span-2 flex justify-end w-full sm:w-auto mt-2 sm:mt-0">
-                                        <button className="px-5 py-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/30 rounded-full hover:bg-indigo-50 dark:hover:bg-indigo-500/10 transition-colors w-full sm:w-auto flex items-center justify-center">
+                                        <button className="px-5 py-1.5 text-xs font-bold text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-500/30 rounded-full hover:bg-blue-50 dark:hover:bg-blue-500/10 transition-colors w-full sm:w-auto flex items-center justify-center">
                                             Grade
                                         </button>
                                     </div>
@@ -102,7 +103,7 @@ export default function TeacherView() {
                     <div className="bg-white dark:bg-slate-800 rounded-[2rem] border border-slate-100 dark:border-slate-700 p-6 sm:p-8 shadow-sm">
                         <div className="flex items-center justify-between mb-8">
                             <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-3">
-                                <svg className="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zM9 9a2 2 0 012-2h2a2 2 0 012 2v10M3 19a2 2 0 002 2h14a2 2 0 002-2M21 5H3"></path></svg>
+                                <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zM9 9a2 2 0 012-2h2a2 2 0 012 2v10M3 19a2 2 0 002 2h14a2 2 0 002-2M21 5H3"></path></svg>
                                 Exam Performance Trends
                             </h3>
                             <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest bg-slate-50 dark:bg-slate-700/50 px-2.5 py-1 rounded-md">Last 5 Quizzes</span>
@@ -116,12 +117,12 @@ export default function TeacherView() {
                                 { quiz: 'Quiz 5', val: 82, max: 100 },
                             ].map((stat, i) => (
                                 <div key={i} className="flex flex-col items-center flex-1 h-full relative group">
-                                    <div className="opacity-0 group-hover:opacity-100 absolute -top-8 text-xs font-semibold text-indigo-600 dark:text-indigo-400 transition-opacity bg-indigo-50 dark:bg-indigo-900/30 px-2 py-0.5 rounded">
+                                    <div className="opacity-0 group-hover:opacity-100 absolute -top-8 text-xs font-semibold text-blue-600 dark:text-blue-400 transition-opacity bg-blue-50 dark:bg-blue-900/30 px-2 py-0.5 rounded">
                                         {stat.val}%
                                     </div>
                                     <div className="w-full max-w-[36px] bg-slate-50 dark:bg-slate-700/30 rounded-t-lg relative flex flex-col justify-end" style={{ height: '100%' }}>
                                         <div
-                                            className="w-full bg-slate-200 dark:bg-slate-600 rounded-t-lg transition-all group-hover:bg-indigo-500 dark:group-hover:bg-indigo-500 cursor-pointer"
+                                            className="w-full bg-slate-200 dark:bg-slate-600 rounded-t-lg transition-all group-hover:bg-blue-500 dark:group-hover:bg-blue-500 cursor-pointer"
                                             style={{ height: `${(stat.val / stat.max) * 100}%` }}
                                         ></div>
                                     </div>
@@ -145,7 +146,7 @@ export default function TeacherView() {
                         </h3>
                         {alerts.length > 0 ? (
                             <div className="bg-[#FFEAEA] dark:bg-red-900/20 px-5 py-4 rounded-xl flex items-start gap-4">
-                                <span className="text-[16px] leading-none mt-0.5">📉</span>
+                                <TrendingDown className="w-5 h-5 text-red-500" />
                                 <p className="text-[12px] font-medium text-red-800 dark:text-red-300 leading-relaxed">
                                     Class average for <span className="font-extrabold">'{alerts[0].highlight}'</span> dropped by 12%.
                                 </p>
@@ -160,9 +161,9 @@ export default function TeacherView() {
                         <h3 className="font-extrabold text-slate-900 dark:text-white mb-6">Teacher Tools</h3>
                         <div className="space-y-3.5">
                             {[
-                                { name: "Create Assignment", href: "/dashboard/assignments/new", icon: "📝" },
-                                { name: "Post Announcement", href: "/dashboard/announcements/new", icon: "📢" },
-                                { name: "Generate Report", href: "/dashboard/reports", icon: "📊" },
+                                { name: "Create Assignment", href: "/dashboard/assignments/new", icon: <ClipboardEdit className="w-5 h-5" /> },
+                                { name: "Post Announcement", href: "/dashboard/announcements/new", icon: <Megaphone className="w-5 h-5" /> },
+                                { name: "Generate Report", href: "/dashboard/reports", icon: <BarChart className="w-5 h-5" /> },
                             ].map((tool, i) => (
                                 <Link key={i} href={tool.href}
                                     className="flex items-center gap-4 py-4 px-5 bg-slate-50 dark:bg-slate-800/80 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors w-full border border-transparent hover:border-slate-200 dark:hover:border-slate-600">

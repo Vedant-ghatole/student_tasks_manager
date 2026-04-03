@@ -30,7 +30,7 @@ export function ThemeToggle() {
       {isDark ? (
         <Sun className="w-5 h-5 text-amber-400 group-hover:text-amber-300 transition-colors" />
       ) : (
-        <Moon className="w-5 h-5 text-indigo-500 group-hover:text-indigo-600 transition-colors" />
+        <Moon className="w-5 h-5 text-blue-500 group-hover:text-blue-600 transition-colors" />
       )}
     </button>
   );

@@ -7,6 +7,7 @@ import Link from "next/link";
 import TeacherView from "@/components/dashboards/TeacherView";
 import CRView from "@/components/dashboards/CRView";
 import AdminView from "@/components/dashboards/AdminView";
+import { GraduationCap, TrendingDown, ClipboardEdit, Sparkles, Hourglass } from "lucide-react";
 
 const QUOTES = [
     { text: "The beautiful thing about learning is that nobody can take it away from you.", author: "B.B. King" },
@@ -72,25 +73,25 @@ export default function Dashboard() {
                 <div className="relative z-10 w-full max-w-2xl">
                     {/* Badge */}
                     <div className="inline-flex items-center gap-2 bg-slate-800/80 border border-slate-700/50 backdrop-blur-md px-3.5 py-1.5 rounded-full text-[10px] font-extrabold tracking-widest text-slate-300 uppercase mb-6 shadow-sm">
-                        <span className="text-[12px]">🎓</span> STUDENT PORTAL
+                        <GraduationCap className="w-4 h-4 text-blue-400" /> STUDENT PORTAL
                     </div>
                     {/* Welcome Text */}
                     <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
-                        Welcome back, <span className="text-indigo-400">{user?.email?.split('@')[0] || 'Student'}</span>
+                        Welcome back, <span className="text-blue-400">{user?.email?.split('@')[0] || 'Student'}</span>
                     </h1>
                     <p className="text-slate-400 text-sm font-medium leading-relaxed">
                         Review assignments, monitor your performance, and manage your courses.
                     </p>
                 </div>
                 {/* Background Decor */}
-                <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+                <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
             </div>
 
             {/* Essential Metrics */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                 {[
                     { label: "TASKS COMPLETED", value: tasksDone.toString(), icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2v5m-8-2l2 2 4-4" />, color: "text-orange-500 border-orange-200", bg: "bg-orange-50" },
-                    { label: "ACTIVE COURSES", value: activeCourses.toString(), icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />, color: "text-indigo-500 border-indigo-200", bg: "bg-indigo-50" },
+                    { label: "ACTIVE COURSES", value: activeCourses.toString(), icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />, color: "text-blue-500 border-blue-200", bg: "bg-blue-50" },
                     { label: "STUDY STREAK", value: `${streak} DAYS`, icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />, color: "text-blue-500 border-blue-200", bg: "bg-blue-50" },
                 ].map((stat, i) => (
                     <div key={i} className="bg-white dark:bg-slate-800 p-8 rounded-[2rem] border border-slate-100 dark:border-slate-700 flex flex-col items-center justify-center text-center shadow-lg shadow-slate-100/50 dark:shadow-none hover:-translate-y-1 transition-transform">
@@ -114,7 +115,7 @@ export default function Dashboard() {
                                 <svg className="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
                                 Priority Task Queue
                             </h3>
-                            <Link href="/dashboard/todo" className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 pr-2">View All</Link>
+                            <Link href="/dashboard/todo" className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 pr-2">View All</Link>
                         </div>
 
                         {/* Table Header */}
@@ -137,7 +138,7 @@ export default function Dashboard() {
                                         </span>
                                     </div>
                                     <div className="sm:col-span-2 flex justify-end w-full sm:w-auto mt-2 sm:mt-0">
-                                        <button className="px-5 py-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/30 rounded-full hover:bg-indigo-50 dark:hover:bg-indigo-500/10 transition-colors w-full sm:w-auto flex items-center justify-center">
+                                        <button className="px-5 py-1.5 text-xs font-bold text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-500/30 rounded-full hover:bg-blue-50 dark:hover:bg-blue-500/10 transition-colors w-full sm:w-auto flex items-center justify-center">
                                             Start
                                         </button>
                                     </div>
@@ -150,7 +151,7 @@ export default function Dashboard() {
                     <div className="bg-white dark:bg-slate-800 rounded-[2rem] border border-slate-100 dark:border-slate-700 p-6 sm:p-8 shadow-sm">
                         <div className="flex items-center justify-between mb-8">
                             <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-3">
-                                <svg className="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path></svg>
+                                <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path></svg>
                                 Study Performance Trends
                             </h3>
                             <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest bg-slate-50 dark:bg-slate-700/50 px-2.5 py-1 rounded-md">Last 7 Days</span>
@@ -166,12 +167,12 @@ export default function Dashboard() {
                                 { day: 'Sun', hours: 7, max: 8 },
                             ].map((stat, i) => (
                                 <div key={i} className="flex flex-col items-center flex-1 h-full relative group">
-                                    <div className="opacity-0 group-hover:opacity-100 absolute -top-8 text-xs font-semibold text-indigo-600 dark:text-indigo-400 transition-opacity bg-indigo-50 dark:bg-indigo-900/30 px-2 py-0.5 rounded">
+                                    <div className="opacity-0 group-hover:opacity-100 absolute -top-8 text-xs font-semibold text-blue-600 dark:text-blue-400 transition-opacity bg-blue-50 dark:bg-blue-900/30 px-2 py-0.5 rounded">
                                         {stat.hours}h
                                     </div>
                                     <div className="w-full max-w-[36px] bg-slate-50 dark:bg-slate-700/30 rounded-t-lg relative flex flex-col justify-end" style={{ height: '100%' }}>
                                         <div
-                                            className="w-full bg-slate-200 dark:bg-slate-600 rounded-t-lg transition-all group-hover:bg-indigo-500 dark:group-hover:bg-indigo-500 cursor-pointer"
+                                            className="w-full bg-slate-200 dark:bg-slate-600 rounded-t-lg transition-all group-hover:bg-blue-500 dark:group-hover:bg-blue-500 cursor-pointer"
                                             style={{ height: `${(stat.hours / stat.max) * 100}%` }}
                                         ></div>
                                     </div>
@@ -193,7 +194,7 @@ export default function Dashboard() {
                         </h3>
                         {weakSubjects.length > 0 ? (
                             <div className="bg-[#FFEAEA] dark:bg-red-900/20 px-5 py-4 rounded-xl flex items-start gap-4">
-                                <span className="text-[16px] leading-none mt-0.5">📉</span>
+                                <TrendingDown className="w-5 h-5 text-red-500" />
                                 <p className="text-[12px] font-medium text-red-800 dark:text-red-300 leading-relaxed">
                                     Class average for <span className="font-extrabold">'{weakSubjects.join(", ")}'</span> dropped by 12%.
                                 </p>
@@ -208,9 +209,9 @@ export default function Dashboard() {
                         <h3 className="font-extrabold text-slate-900 dark:text-white mb-6">Student Tools</h3>
                         <div className="space-y-3.5">
                             {[
-                                { name: "Take Practice Quiz", href: "/dashboard/quizzes", actionId: "take-quiz", icon: "📝" },
-                                { name: "Ask Student AI", href: "#", actionId: "ask-ai", icon: "✨" },
-                                { name: "Start Focus Timer", href: "/dashboard/focus", actionId: "start-focus", icon: "⏳" },
+                                { name: "Take Practice Quiz", href: "/dashboard/quizzes", actionId: "take-quiz", icon: <ClipboardEdit className="w-5 h-5" /> },
+                                { name: "Ask Student AI", href: "#", actionId: "ask-ai", icon: <Sparkles className="w-5 h-5" /> },
+                                { name: "Start Focus Timer", href: "/dashboard/focus", actionId: "start-focus", icon: <Hourglass className="w-5 h-5" /> },
                             ].map((tool, i) => (
                                 <Link key={i} href={tool.href}
                                     onClick={(e) => {

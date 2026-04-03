@@ -1,9 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { auth, db, isConfigMissing } from "@/lib/firebase";
-import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut } from "firebase/auth";
-import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
+import { supabase } from "@/lib/supabase";
 
 const AuthContext = createContext({
     user: null,
@@ -11,7 +9,8 @@ const AuthContext = createContext({
     loginWithEmail: async () => { },
     registerWithEmail: async () => { },
     loginWithGoogle: async () => { },
-    logout: async () => { }
+    logout: async () => { },
+    login: () => { }
 });
 
 export const useAuth = () => useContext(AuthContext);
@@ -21,9 +20,9 @@ export const AuthProvider = ({ children }) => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        if (isConfigMissing) {
-            // Mock Mode Fallback (when Firebase isn't configured in .env.local yet)
-            console.warn("🔐 AuthProvider: Running in Mock Mode using localStorage. Configure Firebase for production.");
+        // Fallback or initialization
+        if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
+            console.warn("🔐 AuthProvider: Running in Mock Mode using localStorage. Configure Supabase for production.");
             const storedUser = localStorage.getItem("taskspro_user");
             if (storedUser) {
                 try { setUser(JSON.parse(storedUser)); } catch (e) { localStorage.removeItem("taskspro_user"); }
@@ -32,110 +31,120 @@ export const AuthProvider = ({ children }) => {
             return;
         }
 
-        // Firebase Auth listener
-        const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-            if (firebaseUser) {
+        const handleSession = async (authUser) => {
+            if (authUser) {
                 try {
-                    // Fetch user role and name from Firestore
-                    const userDoc = await getDoc(doc(db, "users", firebaseUser.uid));
-                    if (userDoc.exists()) {
-                        const userData = userDoc.data();
-                        setUser({
-                            uid: firebaseUser.uid,
-                            email: firebaseUser.email,
-                            name: userData.name || firebaseUser.displayName,
-                            role: userData.role || "student"
-                        });
-                    } else {
-                        // Edge case: user exists in Auth but not Firestore (e.g., initial Google Auth)
-                        setUser({
-                            uid: firebaseUser.uid,
-                            email: firebaseUser.email,
-                            name: firebaseUser.displayName || firebaseUser.email.split('@')[0],
-                            role: "student" // Default role
-                        });
-                    }
+                    // STEP 8: Get User Role After Login from profiles table
+                    const { data: profile, error } = await supabase
+                        .from('profiles')
+                        .select('role')
+                        .eq('id', authUser.id)
+                        .single();
+
+                    const role = profile?.role || authUser.user_metadata?.role || "student";
+                    const name = authUser.user_metadata?.name || authUser.email.split('@')[0];
+
+                    setUser({
+                        uid: authUser.id,
+                        email: authUser.email,
+                        name: name,
+                        role: role
+                    });
                 } catch (error) {
-                    console.error("Error fetching user data from Firestore", error);
-                    // Fallback to basic auth info
-                    setUser({ uid: firebaseUser.uid, email: firebaseUser.email, role: "student" });
+                    console.error("Error fetching profile data:", error);
+                    setUser({
+                        uid: authUser.id,
+                        email: authUser.email,
+                        name: authUser.user_metadata?.name || authUser.email.split('@')[0],
+                        role: authUser.user_metadata?.role || "student"
+                    });
                 }
             } else {
                 setUser(null);
             }
             setLoading(false);
+        };
+
+        // Supabase Auth listener
+        const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
+            handleSession(session?.user);
         });
 
-        return () => unsubscribe();
+        // Fetch initial session
+        supabase.auth.getSession().then(({ data: { session } }) => {
+            handleSession(session?.user);
+        });
+
+        return () => subscription?.unsubscribe();
     }, []);
 
     // ─── AUTH METHODS ───
 
     const loginWithEmail = async (email, password) => {
-        if (isConfigMissing) {
+        if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
             // Mock login
             const userData = { uid: "mock_uid", email, name: email.split('@')[0], role: "student" };
             setUser(userData);
             localStorage.setItem("taskspro_user", JSON.stringify(userData));
             return userData;
         }
-        const userCredential = await signInWithEmailAndPassword(auth, email, password);
-        return userCredential.user;
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        return data.user;
     };
 
     const registerWithEmail = async (email, password, name, role) => {
-        if (isConfigMissing) {
+        if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
             // Mock register
             const userData = { uid: "mock_uid_" + Date.now(), email, name, role };
             setUser(userData);
             localStorage.setItem("taskspro_user", JSON.stringify(userData));
             return userData;
         }
-        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-        // Create user document in Firestore
-        await setDoc(doc(db, "users", userCredential.user.uid), {
-            name,
+        
+        // Supabase sign up with metadata
+        const { data, error } = await supabase.auth.signUp({
             email,
-            role,
-            createdAt: serverTimestamp()
+            password,
+            options: {
+                data: {
+                    name,
+                    role
+                }
+            }
         });
-        return userCredential.user;
+        if (error) throw error;
+        return data.user;
     };
 
     const loginWithGoogle = async (role = "student") => {
-        if (isConfigMissing) {
-            // Mock Google Login
+         if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
             const userData = { uid: "mock_google_uid", email: "demo.user@gmail.com", name: "Demo User", role };
             setUser(userData);
             localStorage.setItem("taskspro_user", JSON.stringify(userData));
             return userData;
         }
-        const provider = new GoogleAuthProvider();
-        const userCredential = await signInWithPopup(auth, provider);
-
-        // Check if user exists in Firestore
-        const userDocRef = doc(db, "users", userCredential.user.uid);
-        const userDoc = await getDoc(userDocRef);
-
-        if (!userDoc.exists()) {
-            // Create new user doc for Google sign-ins
-            await setDoc(userDocRef, {
-                name: userCredential.user.displayName,
-                email: userCredential.user.email,
-                role: role, // Default to student unless specified
-                createdAt: serverTimestamp()
-            });
-        }
-        return userCredential.user;
+        
+        const { data, error } = await supabase.auth.signInWithOAuth({
+            provider: 'google',
+            options: {
+                queryParams: {
+                    access_type: 'offline',
+                    prompt: 'consent',
+                },
+            },
+        });
+        if (error) throw error;
+        return data;
     };
 
     const logout = async () => {
-        if (isConfigMissing) {
+        if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
             setUser(null);
             localStorage.removeItem("taskspro_user");
             return;
         }
-        await signOut(auth);
+        await supabase.auth.signOut();
     };
 
     // Keep backwards compatibility for old `login(userData)` calls during refactoring

@@ -2,6 +2,7 @@
 
 import { useAuth } from "@/components/AuthProvider";
 import Link from "next/link";
+import { Megaphone, Calendar, BarChart, Users, MessageSquare } from "lucide-react";
 
 export default function CRView() {
     const { user } = useAuth();
@@ -9,7 +10,7 @@ export default function CRView() {
     const quickStats = [
         { label: "ANNOUNCEMENTS", value: "14", icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />, color: "text-emerald-500 border-emerald-200", bg: "bg-emerald-50" },
         { label: "PENDING REQUESTS", value: "7", icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />, color: "text-orange-500 border-orange-200", bg: "bg-orange-50" },
-        { label: "UPCOMING EVENTS", value: "2", icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />, color: "text-indigo-500 border-indigo-200", bg: "bg-indigo-50" }
+        { label: "UPCOMING EVENTS", value: "2", icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />, color: "text-teal-500 border-teal-200", bg: "bg-teal-50" }
     ];
 
     return (
@@ -18,7 +19,7 @@ export default function CRView() {
             <div className="bg-[#131A2D] dark:bg-[#0B1120] rounded-[2rem] p-8 sm:p-12 relative overflow-hidden flex flex-col justify-center shadow-xl shadow-slate-200/50 dark:shadow-none min-h-[220px]">
                 <div className="relative z-10 w-full max-w-2xl">
                     <div className="inline-flex items-center gap-2 bg-slate-800/80 border border-slate-700/50 backdrop-blur-md px-3.5 py-1.5 rounded-full text-[10px] font-extrabold tracking-widest text-slate-300 uppercase mb-6 shadow-sm">
-                        <span className="text-[12px]">📣</span> CR PORTAL
+                        <Megaphone className="w-4 h-4 text-emerald-400" /> CR PORTAL
                     </div>
                     <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
                         Class Representative: <span className="text-emerald-400">{user?.name?.split(' ')[0] || user?.email?.split('@')[0] || 'CR'}</span>
@@ -71,7 +72,7 @@ export default function CRView() {
                                 <label className="block text-[10px] font-extrabold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-widest">Message</label>
                                 <textarea rows="4" placeholder="Write the announcement details here..." className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-[13px] font-medium focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-slate-900 dark:text-white placeholder:text-slate-400 resize-none outline-none"></textarea>
                             </div>
-                            <button type="submit" className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-bold shadow-lg shadow-indigo-500/30 transition-all duration-300 active:scale-[0.98]">
+                            <button type="submit" className="w-full py-3.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-sm font-bold shadow-lg shadow-teal-500/30 transition-all duration-300 active:scale-[0.98]">
                                 Post Announcement
                             </button>
                         </form>
@@ -87,7 +88,7 @@ export default function CRView() {
                             Pending Requests
                         </h3>
                         <div className="bg-[#FFF4EA] dark:bg-orange-900/20 px-5 py-4 rounded-xl flex items-start gap-4">
-                            <span className="text-[16px] leading-none mt-0.5">📅</span>
+                            <Calendar className="w-5 h-5 text-orange-500" />
                             <div className="flex-1">
                                 <p className="text-[12px] font-bold text-orange-900 dark:text-orange-300 leading-relaxed">
                                     Reschedule Request
@@ -107,9 +108,9 @@ export default function CRView() {
                         <h3 className="font-extrabold text-slate-900 dark:text-white mb-6">CR Tools</h3>
                         <div className="space-y-3.5">
                             {[
-                                { name: "Poll Students", href: "/dashboard/polls", icon: "📊" },
-                                { name: "Schedule Meet", href: "/dashboard/meetings/new", icon: "👥" },
-                                { name: "Submit Feedback", href: "/dashboard/feedback", icon: "💭" },
+                                { name: "Poll Students", href: "/dashboard/polls", icon: <BarChart className="w-5 h-5" /> },
+                                { name: "Schedule Meet", href: "/dashboard/meetings/new", icon: <Users className="w-5 h-5" /> },
+                                { name: "Submit Feedback", href: "/dashboard/feedback", icon: <MessageSquare className="w-5 h-5" /> },
                             ].map((tool, i) => (
                                 <Link key={i} href={tool.href}
                                     className="flex items-center gap-4 py-4 px-5 bg-slate-50 dark:bg-slate-800/80 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors w-full border border-transparent hover:border-slate-200 dark:hover:border-slate-600">
